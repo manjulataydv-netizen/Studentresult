@@ -45,11 +45,7 @@ namespace Studentresult.Models
             int res = dt.Rows.Count;
             return res;
         }
-        public string addcourse()
-        {
-            string sql = "insert into course()";
-        }
-
+       
 
     }
 }
