@@ -1,0 +1,52 @@
+﻿@model Studentresult.Models.student
+@{
+    ViewBag.Title = "edit";
+}
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"> <i class="fa-solid fa-graduation-cap  fa-2x"></i> </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarText">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <span class="fw-bold fs-2">Student Management System</span>
+
+            </ul>
+
+
+        </div>
+    </div>
+</nav>
+<div class="row p-0 m-0">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+        <h1 class="text-center">Student form</h1>
+        <form method="post">
+            <input type="hidden" name="Sid" class="form-control" value="@Model.SId"/>
+            <label>Roll Number</label>
+            <input type="number" name="Rnumber" class="form-control" value="@Model.Rnumber"/>
+            <label>Name</label>
+            <input type="text" name="Name" class="form-control" value="@Model.Name" />
+            <label>hindi</label>
+            <input type="number" name="Hindi" class="form-control" value="@Model.Hindi" />
+            <label>english</label>
+            <input type="number" name="English" value="@Model.English" class="form-control" />
+            <label>math</label>
+            <input type="number" name="Math"  value="@Model.Math"class="form-control" />
+            <label>science</label>
+            <input type="number" name="Science" class="form-control" value="@Model.Science" />
+            <label>computer</label>
+            <input type="number" name="Computer" class="form-control" value="@Model.Computer"/>
+            <button class="btn btn-danger w-100 mt-3 ">Add</button>
+
+
+        </form>
+
+        @ViewBag.msg
+    </div>
+    <div class="col-sm-3"></div>
+</div>
+

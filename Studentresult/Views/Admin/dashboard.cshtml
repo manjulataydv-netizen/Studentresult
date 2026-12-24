@@ -1,0 +1,193 @@
+﻿@model Studentresult.Models.admin
+@{
+    ViewBag.Title = "dashboard";
+}
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"> <i class="fa-solid fa-graduation-cap  fa-2x"></i> </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarText">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <span class="fw-bold fs-2">Student Management System</span>
+        </div>
+
+        <span class="navbar-text">
+
+            Hello  @Model.Username
+
+        </span>
+
+    </div>
+</nav>
+<div class="row m-0 p-0">
+    <div class="col-sm-1"></div>
+    <div class="col-sm-10">
+        <div class="row m-0 p-0 ">
+            <div class="col-sm-6 mt-3">
+
+                <button class="rounded-pill btn btn-secondary fw-bold">Dashboard</button>
+                <a href="~/Admin/allstudent">
+                    <button class="rounded-pill mx-3 btn btn-secondary fw-bold">Students</button>
+                </a>
+                <a href="~/Admin/addstudent">  <button class="rounded-pill btn btn-secondary fw-bold">Add Students</button></a>
+                @*<button class="btn btn-round btn-secondary ">Dashboard</button>*@
+            </div>
+            <div class="col-sm-6"></div>
+
+        </div>
+        <div class="row m-0 p-0">
+            <div class="col-sm-12 bg-primary text-light mt-3 rounded-3">
+                <div class="row">
+                    <div class="col-sm-1">
+                        <i class="fa-solid fs-3 mt-3 mx-3 fa-graduation-cap"></i>
+                    </div>
+                    <div class="col-sm-11">
+                        <h3>Student Management System</h3>
+
+                        <span> Welcome back! Here's your dashboard overview</span>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-sm-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Student</h5>
+                        <h2>@ViewBag.res</h2>
+                        <span>Register Student</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">New Student</h5>
+                        <h2>@ViewBag.mg</h2>
+
+                      <span>new student
+
+                      </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Old student</h5>
+                        <h2>@ViewBag.msg</h2>
+                        <span>old student</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Courses</h5>
+                        <h2>@ViewBag.crs</h2>
+<span>Avialable Courses</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @*<div class="row m-0 p-0 mt-5">
+            <div class="col-sm-3">
+                <div class="card" style="width: 18rem;">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Students</h5>
+
+                        <a href="#" class="btn btn-light">Registered students</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="card" style="width: 18rem;">
+                    <div class="card-body">
+                        <h5 class="card-title">Letest Student</h5>
+
+                        <a href="#" class="btn btn-light">New Students</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="card" style="width: 18rem;">
+                    <div class="card-body">
+                        <h5 class="card-title">Letest Student</h5>
+
+                        <a href="#" class="btn btn-light">New Students</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="card" style="width: 18rem;">
+                    <div class="card-body">
+                        <h5 class="card-title">Letest Student</h5>
+
+                        <a href="#" class="btn btn-light">New Students</a>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+
+
+
+
+        <div class="row mt-5">
+            <div class="col-sm-12 border">
+                <h3>Quick Actions</h3>
+                <span>Comman task you might want to perform</span>
+
+                <div class="row mt-5">
+                    <div class="col-sm-4">
+                        <div class="card" style="width: 18rem;">
+                            <div class="card-body">
+                                <i class="fa-solid text-info fa-users"></i><br />
+
+
+
+                                <a href="~/Admin/allstudent" class="btn btn-light "> View all Students</a><br />
+                                
+                                <span>Browse and manage student records</span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="card" style="width: 18rem;">
+                            <div class="card-body">
+
+                                <i class="fa-solid text-info  fa-graduation-cap"></i><br />
+                                <a href="~/Admin/addstudent" class="btn btn-light">Add New Student</a><br />
+                                <span>Register a new student</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <div class="card" style="width: 18rem;">
+                            <div class="card-body">
+
+
+                                <a href="#" class="btn btn-light">Manage Courses</a><br />
+                                <span>View and edit course information</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+                    <div class="col-sm-1"></div>
+
+                </div>
+
+
+

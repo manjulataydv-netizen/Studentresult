@@ -1,0 +1,166 @@
+﻿
+@{
+    ViewBag.Title = "Student";
+}
+<!--navbar-->
+<nav class="navbar navbar-expand-lg navbar-primary bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"> <i class="fa-solid fa-graduation-cap text-light fa-2x"></i> </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarText">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <span class="fw-bold fs-3 text-light">Student Result Portal</span>
+            </ul>
+            <span class="navbar-text text-light">
+                Your Performence Our Pride
+            </span>
+        </div>
+    </div>
+</nav>
+<!--navbar-->
+@model Studentresult.Models.student
+<div class="row m-0 p-0 mt-2">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+        <h1 class="text-center">
+            <i class="fa-solid fa-2x text-primary fa-trophy " style="position:absolute;top:80px;left:380px"></i> Student Result <pre>
+<span class="px-3 fs-5">  ACADMIC PERFORMANCE REPORT </span></pre>
+        </h1>
+        <hr />
+        <hr />
+        <table class="table ">
+            <tr class="bg-success text-white">
+                <th>Student Name : @Model.Name</th>
+                <th>Roll Number : @Model.Rnumber</th>
+            </tr>
+            </table>
+            <!--table-->
+            <table class="table table-bordered text-center">
+                <tr class="bg-primary text-white">
+                    <th>Subject</th>
+                    <th>Marks</th>
+                </tr>
+                <tr>
+                    <td>Hindi</td>
+                    <td>@Model.Hindi</td>
+                </tr>
+                <tr>
+                    <td>Englisg</td>
+                    <td>@Model.English</td>
+                </tr>
+                <tr>
+                    <td>Maths</td>
+                    <td>@Model.Math</td>
+                </tr>
+                <tr>
+                    <td>Science</td>
+                    <td>@Model.Science</td>
+                </tr>
+                <tr>
+                    <td>Computer</td>
+                    <td>@Model.Computer</td>
+                </tr>
+                
+            </table>
+      
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="card text-white bg-secondary mb-3" style="max-width: 18rem;">
+                    <div class="card-header text-center">Total Marks</div>
+                    <div class="card-body">
+                        
+                        <p class="card-text">
+                            @{
+                                int res = Convert.ToInt32(Model.Science);
+                                int res2 = Convert.ToInt32(Model.Hindi);
+                                int res3 = Convert.ToInt32(Model.English);
+                                int res4 = Convert.ToInt32(Model.Math);
+                                int res5 = Convert.ToInt32(Model.Computer);
+                                int res6 = res + res2 + res3 + res4 + res5;
+
+                            }
+                            <span class="text-center">@res6/250 </span>
+                        </p>
+                    </div>
+                </div>
+
+              
+
+            </div>
+            <div class="col-sm-4">
+                <div class="card text-white bg-info mb-3" style="max-width: 18rem;">
+                    <div class="card-header text-center">Total Percentage</div>
+                    <div class="card-body">
+
+                        <p class="card-text">
+                            @{
+                                double per = (Convert.ToDouble(res6) / 250) * 100;
+
+                            }
+                            <span class="text-center">@per% </span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-sm-4">
+               
+                    <div class="card text-white bg-danger mb-3" style="max-width: 18rem;">
+                        <div class="card-header text-center">Grade</div>
+                        <div class="card-body">
+
+                            <p class="card-text">
+                                @{
+                                    string grade;
+                                    if(res6>=200)
+                                    {
+                                        grade = "A";
+                                    }
+                                    else if(res6>=150 && res6<=199)
+                                    {
+                                        grade = "B";
+                                    }
+                                    else if (res6 >= 100 && res6 <= 149)
+                                    {
+                                        grade = "C";
+                                    }
+                                    else
+                                    {
+                                        grade = "Fail";
+                                    }
+
+
+
+                                }
+                                <span class="text-center">@grade </span>
+                            </p>
+                       
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+          @{ 
+              string ste;
+              if (res6>=100)
+              {
+                  ste = "Pass";
+              }
+              else
+              {
+                  ste = "Fail";
+              }
+          }
+        <h3 class="text-center text-white bg-warning">@ste</h3>
+
+            <!--table-->
+
+    </div>
+    <div class="col-sm-3"></div>
+
+</div>
+

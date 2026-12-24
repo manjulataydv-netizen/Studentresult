@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Studentresult.Models.student>
+@{
+    ViewBag.Title = "allstudent";
+}
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"> <i class="fa-solid fa-graduation-cap  fa-2x"></i> </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarText">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <span class="fw-bold fs-2">Student Management System</span>
+
+            </ul>
+
+
+        </div>
+    </div>
+</nav>
+<div class="row m-0 p-0">
+    <div class="col-sm-2"></div>
+    <div class="col-sm-8">
+        <h1 class="text-center ">ALL STUDENTS RECORD</h1>
+        <table class="table table-primary table-bordered text-center ">
+            <tr>
+                 <th>Id</th>
+                <th>Roll number</th>
+                <th>Name</th>
+                <th>Hindi</th>
+                <th>English</th>
+                <th>Math</th>
+                <th>Science</th>
+                <th>Computer</th>
+                <th colspan="2">Action</th>
+            </tr> 
+            @{ foreach (var items in Model) {
+                        <tr>
+                            <td>@items.SId</td>
+                            <td>@items.Rnumber</td>
+                            <td>@items.Name</td>
+                            <td>@items.Hindi</td>
+                            <td>@items.English</td>
+                            <td>@items.Math</td>
+                            <td>@items.Science</td>
+                            <td>@items.Computer</td>
+                            <td colspan="2">
+                                <button class="btn btn-danger text-white"> @Html.ActionLink("Delete", "Delete", new { id = items.SId }) </button>
+                                <button class="btn btn-success text-white"> @Html.ActionLink("Edit", "Edit", new { id = items.SId }) </button>
+                            </td>
+
+
+                        </tr>
+
+                } }
+
+        </table>
+    </div>
+    <div class="col-sm-2"></div>
+</div>
+

@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+<nav class="navbar navbar-expand-lg navbar-primary bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"> <i class="fa-solid fa-graduation-cap text-light fa-2x"></i> </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarText">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <span class="fw-bold fs-3 text-light">Student Result Portal</span>
+            </ul>
+            <span class="navbar-text text-light">
+                <span><i class="fa-solid fs-2 fa-house"></i></span>
+               Back to Home
+            </span>
+        </div>
+    </div>
+</nav>
+<div class="row m-0 p-0">
+    <div class="col-sm-4"></div>
+    <div class="col-sm-4">
+        <h3 class="text-center mt-2 text-primary"><i class="fa-solid  fa-2x fa-lock "></i></h3>
+        <h1 class="text-center">Admin Login</h1>
+        <h6 class="text-center">Enter your credentials to continue</h6>
+        <form method="post">
+            <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1"><i class="fa-solid fa-user"></i></span>
+                <input type="text" name="Username" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="basic-addon1">
+            </div>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1"><i class="fa-solid  fa-lock "></i></span>
+                <input type="password" class="form-control" name="Password" placeholder="Password" aria-label="Username" aria-describedby="basic-addon1">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+@ViewBag.msg
+    </div>
+        <div class="col-sm-4"></div>
+    </div>
+
+
